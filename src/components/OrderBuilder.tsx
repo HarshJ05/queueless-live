@@ -143,7 +143,7 @@ export function OrderBuilder({ menu, signedIn, role }: { menu: MenuItem[]; signe
 
         {error && <p className="error" role="alert">{error}</p>}
         {role === "VENDOR" ? <p className="muted">You're signed in as the counter. <Link href="/vendor">Open the counter board</Link>.</p> : (
-          <button className="btn accent block" disabled={busy || lines.length === 0} onClick={place}>
+          <button className="btn accent block" disabled={busy || (signedIn && lines.length === 0)} onClick={place}>
             {!signedIn ? "Sign in to order" : busy ? "Placing order…" : `Place order${total ? " · " + rupees(total) : ""}`}
           </button>
         )}
